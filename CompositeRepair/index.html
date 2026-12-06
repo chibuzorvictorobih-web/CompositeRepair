@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore load transfer in a symmetric bonded composite repair.">
+  <title>CompositeRepair</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">CompositeRepair</span><a href="#method">Model &amp; assumptions</a></div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Bonded patch analysis</h1>
+    <p>Explore how two bonded composite patches transfer tensile load across a butt joint.</p>
+  </section>
+  <div class="workspace">
+    <form class="card" id="inputs">
+      <div class="row"><h2>Joint inputs</h2><button id="reset" type="button" class="secondary">Load example</button></div>
+      <div id="fields"></div>
+      <p class="muted">The example uses illustrative material properties and stress thresholds.</p>
+      <button type="submit" class="primary">Calculate</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <section class="results" aria-label="Analysis results">
+      <div class="card">
+        <div class="row"><h2>Joint geometry</h2><span class="muted">Side view · schematic</span></div>
+        <svg viewBox="0 0 560 146" role="img" aria-label="Two patches bridge the parent laminate butt line, with identical bonded overlap on each side." class="schematic">
+          <rect x="73" y="55" width="204" height="27" rx="2" fill="#233a4b"/>
+          <rect x="283" y="55" width="204" height="27" rx="2" fill="#233a4b"/>
+          <path d="M145 52H415 M145 85H415" stroke="#d28c38" stroke-width="4"/>
+          <path d="M145 41H415 M145 96H415" stroke="#007f73" stroke-width="13"/>
+          <path d="M280 26V59 M280 103V120 M415 105V120 M277 115H418" stroke="#647786" fill="none"/>
+          <path d="M68 69H24l8 -6m-8 6 8 6M492 69h44l-8 -6m8 6 -8 6" stroke="#233a4b" stroke-width="2" fill="none"/>
+          <g fill="#233a4b" font-size="14" text-anchor="middle">
+            <text x="280" y="21">Butt line</text><text x="347.5" y="136">Modeled overlap</text>
+          </g>
+        </svg>
+        <div class="legend"><span class="parent">Parent laminate</span><span class="patch">Composite patches</span><span class="bond">Adhesive</span></div>
+      </div>
+      <div class="card">
+        <div class="row"><h2>Load transfer</h2><button type="button" id="download" class="secondary">Download CSV</button></div>
+        <div class="metrics" id="metrics"></div>
+        <div id="plots"></div>
+      </div>
+      <div class="card">
+        <h2>Stress screening</h2>
+        <p class="muted">Modeled peak stress divided by the entered threshold.</p>
+        <div class="table-wrap"><table><thead><tr><th>Check</th><th>Peak (MPa)</th><th>Threshold (MPa)</th><th>Ratio</th></tr></thead><tbody id="checks"></tbody></table></div>
+        <p class="muted" id="screen"></p>
+      </div>
+      <div class="card" id="method">
+        <h2>Model &amp; assumptions</h2>
+        <p>At the butt line, both patches together carry the full load. At the patch end, the parent laminate carries the full load. The elastic bondline transfers load between them. The charts show one overlap, from the butt line to the patch end.</p>
+        <p>The one-dimensional model uses effective axial laminate moduli and constant bondline thickness. Its scope is small-strain axial tension and elastic adhesive shear. Peel, bending, delamination, fatigue, and environmental effects are outside the model. Use the app for educational screening, with physical validation required for service decisions.</p>
+        <p><a href="https://ntrs.nasa.gov/citations/19740005082">Elastic shear-lag reference · NASA CR-112235</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
