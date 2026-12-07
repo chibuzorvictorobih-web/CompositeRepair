@@ -50,7 +50,7 @@ The solver uses the exact solution of this boundary-value problem. Bond shear is
 
 The example uses illustrative material inputs. Effective axial properties represent the laminates without resolving individual plies. The model covers small-strain axial tension and elastic adhesive shear. It omits peel, bending, damage growth, delamination, fatigue, and environmental effects. The entered stress thresholds are screening inputs. Service decisions require an applicable engineering procedure and physical validation.
 
-Background reference: L. J. Hart-Smith, *Adhesive-bonded double-lap joints*, NASA CR-112235, 1973. See the elastic double-lap load-transfer equations. [NASA record](https://ntrs.nasa.gov/citations/19740005082).
+Background reference: L. J. Hart-Smith, *Adhesive-bonded double-lap joints*, NASA CR-112235, 1973. See the elastic double-lap load-transfer equations. [Read the report (PDF)](https://www.cs.odu.edu/~mln/ltrs-pdfs/NASA-73-cr112235.pdf).
 
 ## Automated tests
 
